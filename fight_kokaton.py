@@ -25,6 +25,22 @@ def check_bound(obj_rct: pg.Rect) -> tuple[bool, bool]:
     return yoko, tate
 
 
+class Score:
+    """
+    スコアを表示するクラス
+    """
+    def __init__(self,):
+        self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
+        self.score=0
+        self.img = self.fonto.render("スコア：", 0, (0,0,255))
+        img_lct=self.img.get_rect()
+        img_lct.center=100,50
+    
+    def update(self,score,screen):
+        ss=self.fonto.render(score,0,(0,0,255))
+        screen.blit(self.score,[130,50])
+
+
 class Bird:
     """
     ゲームキャラクター（こうかとん）に関するクラス
@@ -153,6 +169,7 @@ def main():
     #     bombs.append(bomb)
     bombs=[Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
     beam = None  # ゲーム初期化時にはビームは存在しない
+    score=Score()
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -181,6 +198,7 @@ def main():
                     beam=None
                     bombs[b]=None
                     bird.change_img(6, screen)
+                    score.update(score)
                     pg.display.update()
         bombs=[bomb for bomb in bombs if bomb is not None]
 
