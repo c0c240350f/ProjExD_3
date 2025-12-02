@@ -30,13 +30,19 @@ class Score:
     スコアを表示するクラス
     """
     def __init__(self,):
+        """
+        フォント・色・位置を調整する
+        """
         self.fonto = pg.font.SysFont("hgp創英角ﾎﾟｯﾌﾟ体", 30)
-        self.score=0
+        self.score = 0
         self.img = self.fonto.render("スコア：", 0, (0,0,255))
-        img_lct=self.img.get_rect()
-        img_lct.center=100,50
+        img_lct = self.img.get_rect()
+        img_lct.center = 100,50
     
     def update(self,score,screen):
+        """
+        現在のスコアを表示させる
+        """
         ss=self.fonto.render(score,0,(0,0,255))
         screen.blit(self.score,[130,50])
 
